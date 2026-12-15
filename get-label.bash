@@ -1,4 +1,13 @@
 #!/bin/bash
+# On a release branch named vX.Y.Z (e.g. v0.5.9) the image tag is the branch
+# name itself, so the plain release tag is published without having to set
+# OVERRIDE_LUIGI_VERSION. All other branches keep the <tag>-pmk-<suffix> label.
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [[ "${BRANCH}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "${BRANCH}"
+    exit 0
+fi
+
 #First set the suffix to some value, either Teamcity build-id or <abbrev-sha1>
 if [[ -z "${TEAMCITY_BUILD_ID}" ]]; then
     SUFFIX=$(git rev-parse --short HEAD)
