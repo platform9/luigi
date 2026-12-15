@@ -19,13 +19,13 @@ import (
 
 type NetworkPluginsValidator struct {
 	Client  client.Client
-	decoder *admission.Decoder
+	decoder admission.Decoder
 }
 
 // NewNetworkPluginsValidator returns a validator with its decoder set.
 // controller-runtime >= 0.15 no longer injects decoders via InjectDecoder,
 // so the decoder must be supplied explicitly.
-func NewNetworkPluginsValidator(c client.Client, d *admission.Decoder) *NetworkPluginsValidator {
+func NewNetworkPluginsValidator(c client.Client, d admission.Decoder) *NetworkPluginsValidator {
 	return &NetworkPluginsValidator{Client: c, decoder: d}
 }
 
